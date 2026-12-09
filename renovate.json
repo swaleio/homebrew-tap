@@ -1,0 +1,63 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "Keeps the actions the cask test runs current. The cask itself moves with each CLI release, not through Renovate.",
+    "Renovate merges its own pull requests rather than using GitHub's auto-merge, which waits only for required checks; main requires none, so it would merge before the checks finished.",
+    "Schedules are in UTC, Renovate's default."
+  ],
+  "enabledManagers": [
+    "github-actions",
+    "custom.regex"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Homebrew's setup action is tagged by date with a fourth part, as 2026.11.23.1, compared part by part, so a new year counts as a major update. The built-in reading of an action's version comment keeps three parts and would leave the fourth behind on every update, so this reads the action instead.",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/[^/]+\\.yml$/"
+      ],
+      "matchStrings": [
+        "uses: (?<depName>Homebrew/actions/setup-homebrew)@(?<currentDigest>[a-f0-9]{40}) # (?<currentValue>\\d+\\.\\d+\\.\\d+\\.\\d+)"
+      ],
+      "packageNameTemplate": "Homebrew/actions",
+      "datasourceTemplate": "github-tags",
+      "versioningTemplate": "loose",
+      "autoReplaceStringTemplate": "uses: {{depName}}@{{#if newDigest}}{{newDigest}}{{else}}{{currentDigest}}{{/if}} # {{#if newValue}}{{newValue}}{{else}}{{currentValue}}{{/if}}"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "The regex manager above reads Homebrew's setup action.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "Homebrew/actions"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Every update but a major one goes in one pull request a week, which merges itself once the cask test passes. A major update waits for review in a pull request of its own.",
+      "matchUpdateTypes": [
+        "digest",
+        "minor",
+        "patch"
+      ],
+      "groupName": "non-major updates",
+      "automerge": true
+    },
+    {
+      "description": "A new release of an action waits three days before Renovate offers it, so a compromised release is more likely to be caught before anything here runs it.",
+      "matchDatasources": [
+        "github-tags",
+        "github-releases"
+      ],
+      "minimumReleaseAge": "3 days"
+    }
+  ],
+  "schedule": [
+    "before 6am on monday"
+  ],
+  "dependencyDashboard": true,
+  "platformAutomerge": false
+}
