@@ -2,11 +2,11 @@ cask "swale" do
   arch arm: "arm64", intel: "x64"
   os macos: "osx", linux: "linux"
 
-  version "1.3.0"
-  sha256 arm:          "d72ddd0553247b4c1819c14dd8cddf3f6a2d74d41e5d9888eccac8d34490cf20",
-         intel:        "6fe0640553595a774d8b93386b7a4d975300f69ef1ac08588e120a93402d1e4f",
-         arm64_linux:  "0976765a4ddec96f7f241bbc05f9b0c1c9b45b58f46d0c56cbf664582b131f43",
-         x86_64_linux: "51799596f32af9c58a3a981651d1a7a5621ea3ebc46d31e0ada708824c9f3b45"
+  version "1.3.1"
+  sha256 arm:          "963ae7f8f68aedbb7861c33b218403cd8d3e9b976b4eb0b1a5875f321a649ef7",
+         intel:        "7bd881e2b3c6fc7a5ec4dea3b8ff649363c713a172dfc3f34211ea704f238f29",
+         arm64_linux:  "2a7285e1932ff605e8853cff4766cbdfcb27ab4f33ce07328f7e0776bd714a39",
+         x86_64_linux: "e8a69a421057b0dd236e1c85ffe0b702ce7cda74e6bbdac47fefc7bce8889142"
 
   url "https://github.com/swaleio/swale-cli/releases/download/v#{version}/swale-cli-#{os}-#{arch}"
   name "Swale CLI"
